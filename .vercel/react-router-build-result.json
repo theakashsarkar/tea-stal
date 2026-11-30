@@ -10,7 +10,16 @@
       }
     },
     "routeIdToServerBundleId": {
-      "routes/dashboard": "nodejs_eyJydW50aW1lIjoibm9kZWpzIn0"
+      "routes/dashboard": "nodejs_eyJydW50aW1lIjoibm9kZWpzIn0",
+      "routes/login": "nodejs_eyJydW50aW1lIjoibm9kZWpzIn0",
+      "routes/tables": "nodejs_eyJydW50aW1lIjoibm9kZWpzIn0",
+      "routes/table-detail": "nodejs_eyJydW50aW1lIjoibm9kZWpzIn0",
+      "routes/order-new": "nodejs_eyJydW50aW1lIjoibm9kZWpzIn0",
+      "routes/order-detail": "nodejs_eyJydW50aW1lIjoibm9kZWpzIn0",
+      "routes/products": "nodejs_eyJydW50aW1lIjoibm9kZWpzIn0",
+      "routes/expenses": "nodejs_eyJydW50aW1lIjoibm9kZWpzIn0",
+      "routes/sales": "nodejs_eyJydW50aW1lIjoibm9kZWpzIn0",
+      "routes/reports": "nodejs_eyJydW50aW1lIjoibm9kZWpzIn0"
     },
     "routes": {
       "root": {
@@ -24,6 +33,87 @@
         "parentId": "root",
         "file": "app/routes/dashboard.tsx",
         "index": true,
+        "config": {
+          "runtime": "nodejs"
+        }
+      },
+      "routes/login": {
+        "id": "routes/login",
+        "parentId": "root",
+        "file": "app/routes/login.tsx",
+        "path": "login",
+        "config": {
+          "runtime": "nodejs"
+        }
+      },
+      "routes/tables": {
+        "id": "routes/tables",
+        "parentId": "root",
+        "file": "app/routes/tables.tsx",
+        "path": "tables",
+        "config": {
+          "runtime": "nodejs"
+        }
+      },
+      "routes/table-detail": {
+        "id": "routes/table-detail",
+        "parentId": "root",
+        "file": "app/routes/table-detail.tsx",
+        "path": "tables/:tableId",
+        "config": {
+          "runtime": "nodejs"
+        }
+      },
+      "routes/order-new": {
+        "id": "routes/order-new",
+        "parentId": "root",
+        "file": "app/routes/order-new.tsx",
+        "path": "orders/new",
+        "config": {
+          "runtime": "nodejs"
+        }
+      },
+      "routes/order-detail": {
+        "id": "routes/order-detail",
+        "parentId": "root",
+        "file": "app/routes/order-detail.tsx",
+        "path": "orders/:orderId",
+        "config": {
+          "runtime": "nodejs"
+        }
+      },
+      "routes/products": {
+        "id": "routes/products",
+        "parentId": "root",
+        "file": "app/routes/products.tsx",
+        "path": "products",
+        "config": {
+          "runtime": "nodejs"
+        }
+      },
+      "routes/expenses": {
+        "id": "routes/expenses",
+        "parentId": "root",
+        "file": "app/routes/expenses.tsx",
+        "path": "expenses",
+        "config": {
+          "runtime": "nodejs"
+        }
+      },
+      "routes/sales": {
+        "id": "routes/sales",
+        "parentId": "root",
+        "file": "app/routes/sales.tsx",
+        "path": "sales",
+        "config": {
+          "runtime": "nodejs"
+        }
+      },
+      "routes/reports": {
+        "id": "routes/reports",
+        "parentId": "root",
+        "file": "app/routes/reports.tsx",
+        "path": "reports",
         "config": {
           "runtime": "nodejs"
         }
@@ -50,6 +140,60 @@
         "parentId": "root",
         "file": "routes/dashboard.tsx",
         "index": true
+      },
+      "routes/login": {
+        "id": "routes/login",
+        "parentId": "root",
+        "file": "routes/login.tsx",
+        "path": "login"
+      },
+      "routes/tables": {
+        "id": "routes/tables",
+        "parentId": "root",
+        "file": "routes/tables.tsx",
+        "path": "tables"
+      },
+      "routes/table-detail": {
+        "id": "routes/table-detail",
+        "parentId": "root",
+        "file": "routes/table-detail.tsx",
+        "path": "tables/:tableId"
+      },
+      "routes/order-new": {
+        "id": "routes/order-new",
+        "parentId": "root",
+        "file": "routes/order-new.tsx",
+        "path": "orders/new"
+      },
+      "routes/order-detail": {
+        "id": "routes/order-detail",
+        "parentId": "root",
+        "file": "routes/order-detail.tsx",
+        "path": "orders/:orderId"
+      },
+      "routes/products": {
+        "id": "routes/products",
+        "parentId": "root",
+        "file": "routes/products.tsx",
+        "path": "products"
+      },
+      "routes/expenses": {
+        "id": "routes/expenses",
+        "parentId": "root",
+        "file": "routes/expenses.tsx",
+        "path": "expenses"
+      },
+      "routes/sales": {
+        "id": "routes/sales",
+        "parentId": "root",
+        "file": "routes/sales.tsx",
+        "path": "sales"
+      },
+      "routes/reports": {
+        "id": "routes/reports",
+        "parentId": "root",
+        "file": "routes/reports.tsx",
+        "path": "reports"
       }
     },
     "routeDiscovery": {
@@ -71,6 +215,42 @@
           {
             "file": "routes/dashboard.tsx",
             "index": true
+          },
+          {
+            "file": "routes/login.tsx",
+            "path": "login"
+          },
+          {
+            "file": "routes/tables.tsx",
+            "path": "tables"
+          },
+          {
+            "file": "routes/table-detail.tsx",
+            "path": "tables/:tableId"
+          },
+          {
+            "file": "routes/order-new.tsx",
+            "path": "orders/new"
+          },
+          {
+            "file": "routes/order-detail.tsx",
+            "path": "orders/:orderId"
+          },
+          {
+            "file": "routes/products.tsx",
+            "path": "products"
+          },
+          {
+            "file": "routes/expenses.tsx",
+            "path": "expenses"
+          },
+          {
+            "file": "routes/sales.tsx",
+            "path": "sales"
+          },
+          {
+            "file": "routes/reports.tsx",
+            "path": "reports"
           }
         ]
       }
