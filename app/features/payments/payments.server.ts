@@ -31,6 +31,26 @@ export async function recordPayment(input: {
     if (!order) throw new DomainError("ORDER_NOT_FOUND")
     if (order.status === "CANCELLED") throw new DomainError("ORDER_CANCELLED")
 
+    // Idempotency fast path: the exact same submission (double-tap, network
+    // retry) returns the already-recorded payment instead of re-charging.
+    if (input.clientNonce) {
+      const existing = await tx
+        .select()
+        .from(payments)
+        .where(
+          and(
+            eq(payments.orderId, input.orderId),
+            eq(payments.clientNonce, input.clientNonce),
+          ),
+        )
+      if (existing.length > 0) {
+        return {
+          order: await getOrderAfterPayment(tx, input.orderId),
+          payment: existing[0],
+        }
+      }
+    }
+
     const paid = Number(order.paidAmount)
     const total = Number(order.totalAmount)
     const amount = Number(input.amount)
@@ -51,9 +71,9 @@ export async function recordPayment(input: {
         .returning()
       payment = inserted[0]
     } catch (err) {
+      // Concurrency backstop: two racing submissions with the same nonce -
+      // the loser hits the partial unique index and returns the winner's row.
       if (isUniqueViolation(err, "payments_nonce_key") && input.clientNonce) {
-        // Same submission retried (double-tap / network retry): return the
-        // already-recorded payment instead of double-charging.
         const existing = await tx
           .select()
           .from(payments)

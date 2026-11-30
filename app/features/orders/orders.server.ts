@@ -149,13 +149,14 @@ export async function addItem(input: {
           productName: product.name,
           unitPrice: product.price,
           qty: input.qty,
-          lineTotal: sql`${product.price} * ${input.qty}`,
+          // params are untyped to Postgres - cast so `numeric * int` resolves
+          lineTotal: sql`${product.price}::numeric * ${input.qty}::int`,
         })
         .onConflictDoUpdate({
           target: [orderItems.orderId, orderItems.productId],
           set: {
-            qty: sql`${orderItems.qty} + ${input.qty}`,
-            lineTotal: sql`${orderItems.unitPrice} * (${orderItems.qty} + ${input.qty})`,
+            qty: sql`${orderItems.qty} + ${input.qty}::int`,
+            lineTotal: sql`${orderItems.unitPrice} * (${orderItems.qty} + ${input.qty}::int)`,
             updatedAt: sql`now()`,
           },
         })
@@ -184,7 +185,7 @@ export async function updateQty(input: {
       .update(orderItems)
       .set({
         qty: input.qty,
-        lineTotal: sql`${orderItems.unitPrice} * ${input.qty}`,
+        lineTotal: sql`${orderItems.unitPrice} * ${input.qty}::int`,
         updatedAt: sql`now()`,
       })
       .where(

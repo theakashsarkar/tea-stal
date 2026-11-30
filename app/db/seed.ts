@@ -1,3 +1,4 @@
+import "dotenv/config"
 import { sql } from "drizzle-orm"
 import { db } from "./client"
 import { categories, products, shops, tables } from "./schema"
@@ -93,15 +94,13 @@ async function seed() {
           .from(products)
           .where(sql`${products.name} = ${name}`)
         if (existingProduct.length === 0) {
-          await tx
-            .insert(products)
-            .values({
-              shopId,
-              categoryId,
-              name,
-              price,
-              sortOrder: productOrder,
-            })
+          await tx.insert(products).values({
+            shopId,
+            categoryId,
+            name,
+            price,
+            sortOrder: productOrder,
+          })
         }
         productOrder += 1
       }

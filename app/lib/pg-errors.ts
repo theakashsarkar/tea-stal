@@ -1,12 +1,20 @@
-type PgError = { code?: string; constraint?: string }
+type PgError = { code?: string; constraint?: string; cause?: unknown }
 
 export function isPgError(
   err: unknown,
   sqlState: string,
   constraint?: string,
 ): boolean {
-  const e = err as PgError
-  return e?.code === sqlState && (!constraint || e.constraint === constraint)
+  // Drizzle wraps driver errors in DrizzleQueryError - walk the cause chain.
+  let current: unknown = err
+  for (let depth = 0; current && depth < 5; depth++) {
+    const e = current as PgError
+    if (e.code === sqlState && (!constraint || e.constraint === constraint)) {
+      return true
+    }
+    current = e.cause
+  }
+  return false
 }
 
 export function isUniqueViolation(err: unknown, constraint?: string): boolean {

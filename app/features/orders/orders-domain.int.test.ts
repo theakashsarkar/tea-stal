@@ -21,8 +21,8 @@ import {
   type ShopFixture,
 } from "../../../tests/integration/helpers"
 import { db } from "~/db/client"
-import { orderSequences } from "~/db/schema"
-import { and, eq } from "drizzle-orm"
+import { orderSequences, orders } from "~/db/schema"
+import { eq } from "drizzle-orm"
 
 let fixture: ShopFixture
 
@@ -59,13 +59,15 @@ describe("createOrder", () => {
   })
 
   it("resets the sequence on a new day", async () => {
-    await createOrder({ orderType: "COUNTER" })
+    const first = await createOrder({ orderType: "COUNTER" })
     const today = dhakaToday()
-    // Pretend the existing sequence row belongs to yesterday.
+    // Simulate the day rolling over: today's order was "yesterday's" and the
+    // sequence row belongs to the previous day.
+    await db.delete(orders).where(eq(orders.id, first.id))
     await db
       .update(orderSequences)
       .set({ seqDate: "2020-01-01" })
-      .where(and(eq(orderSequences.seqDate, today)))
+      .where(eq(orderSequences.seqDate, today))
 
     const o = await createOrder({ orderType: "COUNTER" })
     expect(o.orderSeq).toBe(1)
@@ -136,10 +138,14 @@ describe("items", () => {
 
   it("updates quantity and recomputes line total", async () => {
     const o = await createOrder({ orderType: "COUNTER" })
-    await addItem({ orderId: o.id, productId: fixture.cake.id, qty: 1 })
+    const withItem = await addItem({
+      orderId: o.id,
+      productId: fixture.cake.id,
+      qty: 1,
+    })
     const after = await updateQty({
       orderId: o.id,
-      itemId: o.items[0]?.id ?? 0,
+      itemId: withItem.items[0].id,
       qty: 3,
     })
     expect(after.items[0].qty).toBe(3)
