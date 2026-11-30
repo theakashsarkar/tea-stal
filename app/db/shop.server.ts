@@ -2,7 +2,13 @@ import { db } from "./client"
 import { shops } from "./schema"
 import { isPgError } from "~/lib/pg-errors"
 
+// Single-shop app by design: the shop row is seeded once and its id never
+// changes, so it is safe to cache per server instance.
+let cachedShopId: number | null = null
+
 export async function getShopId(): Promise<number> {
+  if (cachedShopId !== null) return cachedShopId
+
   let rows: { id: number }[]
   try {
     rows = await db.select({ id: shops.id }).from(shops).limit(1)
@@ -19,5 +25,6 @@ export async function getShopId(): Promise<number> {
   if (rows.length === 0) {
     throw new Error("No shop seeded. Run `npm run db:seed` first.")
   }
+  cachedShopId = rows[0].id
   return rows[0].id
 }
