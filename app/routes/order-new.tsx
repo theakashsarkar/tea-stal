@@ -27,6 +27,10 @@ export async function action({ request }: Route.ActionArgs) {
     return data({ ok: false, error: "UNKNOWN_INTENT" } as const)
   }
 
+  if (orderType === "TABLE" && !tableIdRaw) {
+    return data({ ok: false, error: "PICK_TABLE" } as const)
+  }
+
   try {
     const order = await createOrder({
       orderType,
@@ -78,49 +82,57 @@ export default function NewOrder() {
         <p className="text-muted-foreground text-sm">Pick the order type</p>
       </div>
 
-      <fetcher.Form method="post" className="space-y-3">
+      <div className="space-y-3">
         {OPTIONS.map(({ type, icon: Icon, title, description }) => (
           <div key={type} className="space-y-2">
-            <Button
-              type="submit"
-              name="orderType"
-              value={type}
-              variant="outline"
-              className="h-20 w-full justify-start gap-4 text-left"
-              disabled={busy}
-            >
-              <span className="bg-primary/10 flex size-12 items-center justify-center rounded-xl">
-                <Icon className="text-primary size-6" />
-              </span>
-              <span>
-                <span className="block text-lg font-semibold">{title}</span>
-                <span className="text-muted-foreground block text-sm font-normal">
-                  {description}
+            <fetcher.Form method="post">
+              <Button
+                type="submit"
+                name="orderType"
+                value={type}
+                variant="outline"
+                className="h-20 w-full justify-start gap-4 text-left"
+                disabled={busy}
+              >
+                <span className="bg-primary/10 flex size-12 items-center justify-center rounded-xl">
+                  <Icon className="text-primary size-6" />
                 </span>
-              </span>
-            </Button>
+                <span>
+                  <span className="block text-lg font-semibold">{title}</span>
+                  <span className="text-muted-foreground block text-sm font-normal">
+                    {description}
+                  </span>
+                </span>
+              </Button>
+            </fetcher.Form>
             {type === "TABLE" && (
               <div className="grid grid-cols-3 gap-2">
                 {tables.map((t) => (
-                  <Button
+                  <fetcher.Form
                     key={t.id}
-                    type="submit"
-                    name="orderType"
-                    value="TABLE"
-                    disabled={busy}
-                    className="h-14 flex-col gap-0.5"
+                    method="post"
+                    className="contents"
                   >
-                    <span className="text-sm font-semibold">{t.name}</span>
-                    <span className="text-xs opacity-80">
-                      {t.activeCount > 0 ? `${t.activeCount} active` : "free"}
-                    </span>
-                  </Button>
+                    <input type="hidden" name="tableId" value={t.id} />
+                    <Button
+                      type="submit"
+                      name="orderType"
+                      value="TABLE"
+                      disabled={busy}
+                      className="h-14 flex-col gap-0.5"
+                    >
+                      <span className="text-sm font-semibold">{t.name}</span>
+                      <span className="text-xs opacity-80">
+                        {t.activeCount > 0 ? `${t.activeCount} active` : "free"}
+                      </span>
+                    </Button>
+                  </fetcher.Form>
                 ))}
               </div>
             )}
           </div>
         ))}
-      </fetcher.Form>
+      </div>
     </main>
   )
 }

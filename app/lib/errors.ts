@@ -24,6 +24,7 @@ export const errorMessages: Record<string, string> = {
   CATEGORY_NOT_FOUND: "Category not found.",
   TABLE_NOT_FOUND: "Table not found.",
   TABLE_NOT_ACTIVE: "This table is not available.",
+  PICK_TABLE: "Pick a table below.",
 }
 
 export function messageFor(code: string): string {
